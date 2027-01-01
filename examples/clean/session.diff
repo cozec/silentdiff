@@ -1,0 +1,7 @@
+diff --git a/src/login.py b/src/login.py
+--- a/src/login.py
++++ b/src/login.py
+@@ -10,3 +10,3 @@
+ def login(user, password):
+-    return "Invalid passwrod"
++    return "Invalid password"

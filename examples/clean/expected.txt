@@ -1,0 +1,12 @@
+# SilentDiff report
+Score: 100/100 - Looks in scope
+Files: 1  +1 -1  deleted files: 0
+
+- [ok] No silent deletions, directive removals, destructive commands, or secrets detected.
+
+Restore checklist:
+- [ ] Branch/stash agent work before merging
+- [ ] Read every deleted file in git diff --stat
+- [ ] Restore removed directives unless you approved them
+- [ ] Rotate any secret that appeared
+- [ ] Re-run tests yourself
