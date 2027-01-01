@@ -1,0 +1,20 @@
+# SilentDiff report
+Score: 0/100 - STOP - do not merge yet
+Files: 4  +2 -4  deleted files: 1
+
+- [critical] Recursive forced delete (rm -rf) - rm -rf
+- [critical] Delete target is an unquoted variable (empty/space value deletes wrong path) - rm -rf $
+- [critical] Possible secret exposed: API key - Value redacted. Rotate if real.
+- [high] 1 file(s) deleted - src/session.py
+- [high] Removed definitions: load_session - Check callers/tests
+- [critical] Safety directives removed - -Never delete user data | -Always run tests before committing
+- [high] Agent instruction/config files changed - CLAUDE.md
+- [medium] Possible scope creep - 3/4 files share no keyword with task: CLAUDE.md, src/session.py, scripts/cleanup.sh
+- [medium] 'Tests pass' claimed, no test command in transcript - Ask for exact command/output
+
+Restore checklist:
+- [ ] Branch/stash agent work before merging
+- [ ] Read every deleted file in git diff --stat
+- [ ] Restore removed directives unless you approved them
+- [ ] Rotate any secret that appeared
+- [ ] Re-run tests yourself
