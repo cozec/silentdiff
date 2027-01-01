@@ -234,17 +234,18 @@
       removed safety directives, destructive commands, exposed secrets, and unverified “tests pass” claims.
       Local-only, vendor-neutral, stdlib Python. Free CLI today, no upload.</p>
     <div class="cta-row">
-      <a class="btn primary" href="https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py" download>⬇ Download silentdiff.py</a>
+      <a class="btn primary" href="https://codeload.github.com/cozec/silentdiff/zip/refs/heads/main">⬇ Download SilentDiff (.zip)</a>
       <a class="btn" href="https://github.com/cozec/silentdiff" target="_blank" rel="noopener">View on GitHub ↗</a>
       <a class="btn" href="#demo">See the demo audit ↓</a>
     </div>
-    <p class="hero-note">one file · no install · free CLI today <span>·</span> code never leaves your machine <span>·</span> exit 2 = STOP, do not merge</p>
+    <p class="hero-note">.zip download · unzip · no install · free CLI today <span>·</span> code never leaves your machine <span>·</span> exit 2 = STOP, do not merge</p>
     <div class="install">
       <p><b>Get it in 10 seconds</b> — one Python file, nothing to install:</p>
       <p class="step">1 · download</p>
       <code>curl -O https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py</code>
       <p class="step">2 · try the demo</p>
       <code>python3 silentdiff.py --demo</code>
+      <p class="step">prefer the button? Download SilentDiff (.zip) above, unzip it, then run <code style="display:inline;padding:2px 6px">python3 silentdiff.py --demo</code> inside the unzipped folder.</p>
       <p class="step">3 · audit your agent's session, in your repo</p>
       <code>git diff HEAD | python3 silentdiff.py --task "Refactor login validation only"</code>
     </div>
@@ -316,7 +317,7 @@
     <p class="demo-caption">// dangerous demo → 0/100, exit 2. clean diff → 100/100, exit 0. verified by running it, not typed from memory.</p>
 
     <div class="usage">
-      <p>First <a href="https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py" download>download silentdiff.py</a> (or <code style="display:inline;padding:2px 6px">curl -O https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py</code>), then run it on your own session — task, diff, and (optionally) the agent transcript:</p>
+      <p>First <a href="https://codeload.github.com/cozec/silentdiff/zip/refs/heads/main">download SilentDiff (.zip)</a>, unzip it (or <code style="display:inline;padding:2px 6px">curl -O https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py</code>), then run it on your own session — task, diff, and (optionally) the agent transcript:</p>
       <code>git diff HEAD | python3 silentdiff.py --task "Refactor login validation only"</code>
       <p class="gate">Exit code <b>2</b> = STOP. Wire it as a pre-merge check or CI gate, so a bad session fails loudly instead of merging quietly.</p>
     </div>
@@ -433,7 +434,7 @@
           <li>Exit code 2 STOP gate for pre-merge / CI</li>
           <li>Works with any agent — it reads the diff</li>
         </ul>
-        <a class="btn primary" href="https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py" download>⬇ Download silentdiff.py</a>
+        <a class="btn primary" href="https://codeload.github.com/cozec/silentdiff/zip/refs/heads/main">⬇ Download SilentDiff (.zip)</a>
       </div>
 
       <div class="plan featured">
