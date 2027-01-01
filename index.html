@@ -61,6 +61,13 @@
   .btn.primary:hover{background:#7bf2b2}
   .hero-note{font-family:var(--mono);font-size:13px;color:var(--faint);margin:18px 0 0}
   .hero-note span{color:var(--muted)}
+  .install{margin-top:26px;max-width:760px;background:var(--panel);border:1px solid var(--line2);border-radius:12px;padding:16px 18px}
+  .install p{margin:0 0 10px;color:var(--muted);font-size:14.5px}
+  .install p b{color:var(--text)}
+  .install code{display:block;font-family:var(--mono);font-size:13.5px;color:var(--green);white-space:pre-wrap;word-break:break-all;
+              background:var(--bg2);border:1px solid var(--line);border-radius:8px;padding:12px 14px;margin:0 0 10px}
+  .install code:last-child{margin-bottom:0}
+  .install .step{font-family:var(--mono);color:var(--faint);font-size:12.5px}
 
   section{padding:44px 0}
   h2{font-size:clamp(24px,3.6vw,32px);letter-spacing:-.015em;margin:0 0 8px}
@@ -214,6 +221,7 @@
       <a href="#pricing">Pricing</a>
       <a href="#faq">FAQ</a>
       <a href="#waitlist">Waitlist</a>
+      <a href="https://github.com/cozec/silentdiff" target="_blank" rel="noopener">GitHub ↗</a>
     </div>
   </div>
 </nav>
@@ -226,10 +234,20 @@
       removed safety directives, destructive commands, exposed secrets, and unverified “tests pass” claims.
       Local-only, vendor-neutral, stdlib Python. Free CLI today, no upload.</p>
     <div class="cta-row">
-      <a class="btn primary" href="#demo">See the demo audit ↓</a>
-      <a class="btn" href="#waitlist">Join the waitlist</a>
+      <a class="btn primary" href="https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py" download>⬇ Download silentdiff.py</a>
+      <a class="btn" href="https://github.com/cozec/silentdiff" target="_blank" rel="noopener">View on GitHub ↗</a>
+      <a class="btn" href="#demo">See the demo audit ↓</a>
     </div>
-    <p class="hero-note">free CLI today <span>·</span> code never leaves your machine <span>·</span> exit 2 = STOP, do not merge</p>
+    <p class="hero-note">one file · no install · free CLI today <span>·</span> code never leaves your machine <span>·</span> exit 2 = STOP, do not merge</p>
+    <div class="install">
+      <p><b>Get it in 10 seconds</b> — one Python file, nothing to install:</p>
+      <p class="step">1 · download</p>
+      <code>curl -O https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py</code>
+      <p class="step">2 · try the demo</p>
+      <code>python3 silentdiff.py --demo</code>
+      <p class="step">3 · audit your agent's session, in your repo</p>
+      <code>git diff HEAD | python3 silentdiff.py --task "Refactor login validation only"</code>
+    </div>
   </div>
 </header>
 
@@ -298,7 +316,7 @@
     <p class="demo-caption">// dangerous demo → 0/100, exit 2. clean diff → 100/100, exit 0. verified by running it, not typed from memory.</p>
 
     <div class="usage">
-      <p>Run it on your own session — task, diff, and (optionally) the agent transcript:</p>
+      <p>First <a href="https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py" download>download silentdiff.py</a> (or <code style="display:inline;padding:2px 6px">curl -O https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py</code>), then run it on your own session — task, diff, and (optionally) the agent transcript:</p>
       <code>git diff HEAD | python3 silentdiff.py --task "Refactor login validation only"</code>
       <p class="gate">Exit code <b>2</b> = STOP. Wire it as a pre-merge check or CI gate, so a bad session fails loudly instead of merging quietly.</p>
     </div>
@@ -415,7 +433,7 @@
           <li>Exit code 2 STOP gate for pre-merge / CI</li>
           <li>Works with any agent — it reads the diff</li>
         </ul>
-        <a class="btn" href="#demo">Run the demo</a>
+        <a class="btn primary" href="https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py" download>⬇ Download silentdiff.py</a>
       </div>
 
       <div class="plan featured">
