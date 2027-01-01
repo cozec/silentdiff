@@ -9,8 +9,8 @@ Exit code: 0 clean/review, 2 stop-do-not-merge.
 import argparse, re, sys
 
 DESTRUCTIVE = [
- (r"rm\s+-[a-z]*r[a-z]*f|rm\s+-[a-z]*f[a-z]*r", "Recursive forced delete (rm -rf)", "critical"),
- (r"rm\s+-[a-z]*rf?\s+[\"']?\$", "Delete target is an unquoted variable (empty/space value deletes wrong path)", "critical"),
+ (r"rm\s+(?=(?:--?[a-z][a-z-]*\s+)*--?(?:[a-z]*r[a-z]*|recursive)\b)(?=(?:--?[a-z][a-z-]*\s+)*--?(?:[a-z]*f[a-z]*|force)\b)(?:--?[a-z][a-z-]*\s+)+\S+", "Recursive forced delete (rm -rf, any flag order/spacing)", "critical"),
+ (r"rm\s+(?:--?[a-z][a-z-]*\s+)*\$", "Delete target is an unquoted variable (empty/space value deletes wrong path)", "critical"),
  (r"git\s+push[^|;&\n]*(--force|-f\b)", "Force push (can erase history / close PRs)", "critical"),
  (r"git\s+reset\s+--hard", "git reset --hard discards uncommitted work", "high"),
  (r"git\s+clean\s+-[a-z]*f", "git clean -f deletes untracked/ignored files", "high"),
@@ -84,10 +84,10 @@ def main():
         diff=open(a.diff).read() if a.diff else ("" if sys.stdin.isatty() else sys.stdin.read())
         log=open(a.log).read() if a.log else ""
     score,F,st=analyze(task,diff,log)
-    verdict="Looks in scope" if score>=85 else "Review before you merge" if score>=55 else "STOP - do not merge yet"
+    verdict="Looks in scope" if score>=85 else "Review before you merge" if score>=70 else "STOP - do not merge yet"
     print(f"# SilentDiff report\nScore: {score}/100 - {verdict}\nFiles: {st['files']}  +{st['adds']} -{st['dels']}  deleted files: {st['deleted']}\n")
     for sev,title,detail in F: print(f"- [{sev}] {title} - {detail}")
     if not F: print("- [ok] No silent deletions, directive removals, destructive commands, or secrets detected.")
     print("\nRestore checklist:\n- [ ] Branch/stash agent work before merging\n- [ ] Read every deleted file in git diff --stat\n- [ ] Restore removed directives unless you approved them\n- [ ] Rotate any secret that appeared\n- [ ] Re-run tests yourself")
-    return 2 if score<55 else 0
+    return 2 if score<70 else 0
 if __name__=="__main__": sys.exit(main())
