@@ -1,0 +1,8 @@
+#!/bin/sh
+# SilentDiff pre-push gate: audit unpushed diff, block push on exit 2.
+# Install: cp hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+# Bypass once (you reviewed it): SILENTDIFF_SKIP=1 git push
+[ "$SILENTDIFF_SKIP" = "1" ] && exit 0
+ROOT="$(git rev-parse --show-toplevel)"
+BASE="$(git merge-base HEAD @{upstream} 2>/dev/null || git rev-parse HEAD~1 2>/dev/null || echo HEAD)"
+git diff "$BASE" HEAD | python3 "$ROOT/silentdiff.py" --task "${SILENTDIFF_TASK:-agent session}"
