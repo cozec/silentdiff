@@ -4,7 +4,16 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="color-scheme" content="dark">
-<link rel="icon" href="data:,">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='18' fill='%23080b0f'/%3E%3Ctext x='50' y='68' font-size='58' font-family='monospace' fill='%235eeaa0' text-anchor='middle'%3E$%3C/text%3E%3C/svg%3E">
+<link rel="canonical" href="https://cozec.github.io/silentdiff/">
+<meta property="og:type" content="website">
+<meta property="og:title" content="SilentDiff — audit what your AI agent actually changed">
+<meta property="og:description" content="Post-session auditor for AI coding agents: silent deletions, removed safety directives, destructive commands, exposed secrets. Local-only, free CLI, exit 2 = STOP.">
+<meta property="og:url" content="https://cozec.github.io/silentdiff/">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="SilentDiff — audit what your AI agent actually changed">
+<meta name="twitter:description" content="Your agent said done. What did it actually change? Local-only session audit, free CLI.">
+<meta name="theme-color" content="#080b0f">
 <title>SilentDiff — audit what your AI agent actually changed</title>
 <meta name="description" content="SilentDiff audits an AI coding-agent session before you merge: silent deletions, removed safety directives, destructive commands, exposed secrets, unverified tests-pass claims. Local-only, vendor-neutral, free CLI.">
 <style>
@@ -176,9 +185,33 @@
   .wl-msg.show{display:block}
 
 
+
+  footer{border-top:1px solid var(--line);padding:28px 0 40px;color:var(--faint);font-family:var(--mono);font-size:13px}
+  footer p{margin:0 0 6px}
+  .skip{position:absolute;left:-9999px;top:0;background:var(--green);color:#06251a;padding:10px 16px;z-index:10;font-weight:700}
+  .skip:focus{left:12px;top:12px}
+  .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  @media (max-width:860px){
+    .feat-grid{grid-template-columns:1fr 1fr}
+    .price-grid{grid-template-columns:1fr}
+    .incident{grid-template-columns:1fr;gap:4px}
+    .incident .src{padding:4px 0}
+  }
+  @media (max-width:560px){
+    .feat-grid{grid-template-columns:1fr}
+    .hero{padding:40px 0 28px}
+    section{padding:32px 0}
+    .cta-row .btn{flex:1 1 100%;justify-content:center}
+    .term-tabs{margin-left:0}
+    .copy-btn{margin-left:0}
+    .waitlist{padding:22px}
+    .wl-form .btn{flex:1 1 100%;justify-content:center}
+    .nav-links{margin-left:0}
+  }
 </style>
 </head>
 <body>
+<a class="skip" href="#demo">Skip to demo</a>
 
 <nav>
   <div class="wrap nav-in">
@@ -197,7 +230,7 @@
 
 <header class="hero">
   <div class="wrap">
-    <p class="cmd"><b>$</b> silentdiff --audit session.diff</p>
+    <p class="cmd"><b>$</b> git diff HEAD | silentdiff --task "…"</p>
     <h1>Your agent said <span class="q">“done.”</span><br>What did it actually change?</h1>
     <p class="sub">SilentDiff audits an AI coding-agent session <strong>before you merge</strong> — silent deletions,
       removed safety directives, destructive commands, exposed secrets, and unverified “tests pass” claims.
@@ -207,7 +240,7 @@
       <a class="btn" href="https://github.com/cozec/silentdiff" target="_blank" rel="noopener">View on GitHub ↗</a>
       <a class="btn" href="#demo">See the demo audit ↓</a>
     </div>
-    <p class="hero-note">.zip download · unzip · no install · free CLI today <span>·</span> code never leaves your machine <span>·</span> exit 2 = STOP, do not merge</p>
+    <p class="hero-note">.zip = silentdiff.py + README + examples · unzip · no install · free CLI today <span>·</span> code never leaves your machine <span>·</span> exit 2 = STOP, do not merge</p>
     <div class="install">
       <p><b>Get it in 10 seconds</b> — one Python file, nothing to install:</p>
       <p class="step">1 · download</p>
@@ -215,7 +248,7 @@
       <p class="step">2 · try the demo</p>
       <code>python3 silentdiff.py --demo</code>
       <p class="step">prefer the button? Download SilentDiff (.zip) above, unzip it, then run <code style="display:inline;padding:2px 6px">python3 silentdiff.py --demo</code> inside the unzipped folder.</p>
-      <p class="step">3 · audit your agent's session, in your repo</p>
+      <p class="step">3 · audit your agent's session — copy silentdiff.py into your repo, then</p>
       <code>git diff HEAD | python3 silentdiff.py --task "Refactor login validation only"</code>
     </div>
   </div>
@@ -231,7 +264,7 @@
 
     <div class="term" role="region" aria-label="SilentDiff demo terminal output">
       <div class="term-bar">
-        <span class="dot r"></span><span class="dot y"></span><span class="dot g"></span>
+        <span class="dot r" aria-hidden="true"></span><span class="dot y" aria-hidden="true"></span><span class="dot g" aria-hidden="true"></span>
         <span class="term-title">silentdiff — demo</span>
         <div class="term-tabs" role="tablist" aria-label="Demo scenario">
           <button role="tab" id="tab-bad" aria-selected="true" aria-controls="panel-bad">dangerous session</button>
@@ -288,6 +321,9 @@
     <div class="usage">
       <p>First <a href="https://codeload.github.com/cozec/silentdiff/zip/refs/heads/main">download SilentDiff (.zip)</a>, unzip it (or <code style="display:inline;padding:2px 6px">curl -O https://raw.githubusercontent.com/cozec/silentdiff/main/silentdiff.py</code>), then run it on your own session — task, diff, and (optionally) the agent transcript:</p>
       <code>git diff HEAD | python3 silentdiff.py --task "Refactor login validation only"</code>
+      <p class="gate">Want proof first? Clone the repo and run the bundled
+      <a href="https://github.com/cozec/silentdiff/tree/main/examples" target="_blank" rel="noopener">dangerous + clean examples</a>
+      (expect 0/100 exit 2, then 100/100 exit 0).</p>
       <p class="gate">Exit code <b>2</b> = STOP. Wire it as a pre-merge check or CI gate, so a bad session fails loudly instead of merging quietly.</p>
     </div>
   </div>
@@ -486,10 +522,10 @@
   <div class="wrap">
     <div class="waitlist">
       <h2><span class="hash">#</span> Get the launch kit first</h2>
-      <p class="lede">One email when the $19 Gumroad kit goes live, and one if Solo ever ships. Nothing else —
+      <p class="lede">We email you once when the $19 Gumroad kit goes live, and once if Solo ever ships. Nothing else —
         no newsletter, no spam.</p>
       <form class="wl-form" id="wl-form" novalidate>
-        <label class="sr" for="wl-email" style="position:absolute;left:-9999px">Email address</label>
+        <label class="sr" for="wl-email">Email address</label>
         <input type="email" id="wl-email" name="email" placeholder="you@yourrepo.dev" autocomplete="email" required>
         <button class="btn primary" type="submit">Join via GitHub issue ↗</button>
       </form>
@@ -508,8 +544,11 @@
 
 <footer>
   <div class="wrap">
-    <p>$ silentdiff --version · local-only · stdlib python · no upload</p>
+    <p>$ silentdiff --demo · local-only · stdlib python · no upload</p>
     <p>Pattern matching, not a sandbox. Backups and branch protection still matter.</p>
+    <p><a href="https://github.com/cozec/silentdiff" target="_blank" rel="noopener">GitHub repo</a> ·
+       <a href="https://github.com/cozec/silentdiff/tree/main/examples" target="_blank" rel="noopener">examples</a> ·
+       <a href="#waitlist">waitlist</a></p>
   </div>
 </footer>
 
@@ -532,6 +571,10 @@
     copyCmd.textContent='copy demo command';
   }
   tabBad.addEventListener('click',function(){show('bad')});
+  [tabBad,tabOk].forEach(function(t,i,arr){t.addEventListener('keydown',function(e){
+    if(e.key==='ArrowRight'||e.key==='ArrowLeft'){e.preventDefault();
+      var n=arr[(i+(e.key==='ArrowRight'?1:arr.length-1))%arr.length];
+      n.focus();show(n===tabBad?'bad':'ok');}});});
   tabOk.addEventListener('click',function(){show('ok')});
 
   function copyText(text,btn,doneLabel){

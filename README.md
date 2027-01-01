@@ -14,8 +14,7 @@ python3 silentdiff.py --task "..." --diff session.diff --log transcript.txt
 Exit code 2 = STOP, do not merge yet (usable as a pre-merge / CI gate).
 
 ## Pricing hypothesis
-Free CLI audit · $12/mo solo (hooks for Claude Code/Codex/Cursor, history) ·
-$19/dev/mo team (policy packs, Slack alerts, audit trail). Comparable guardrail
+Free CLI audit · $19 one-time launch kit (planned) · $12/mo Solo (planned, hooks/history). Comparable guardrail
 kits sell at $12–$49 one-time and $19/dev/mo (Dec 2026 listings).
 
 ## Limits
