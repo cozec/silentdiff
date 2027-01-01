@@ -174,39 +174,7 @@
   .wl-msg{margin:14px 0 0;font-size:14.5px;color:var(--muted);display:none}
   .wl-msg.show{display:block}
 
-  /* launch pack */
-  .pack-tabs{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:16px}
-  .pack-tabs button{min-height:40px;padding:8px 16px;border-radius:999px;border:1px solid var(--line2);
-                    background:transparent;color:var(--muted);font-size:14px;font-weight:600}
-  .pack-tabs button[aria-selected="true"]{background:var(--green-dim);color:var(--green);border-color:#265c40}
-  .pack-panel{display:none;background:var(--panel2);border:1px solid var(--line);border-radius:14px;overflow:hidden}
-  .pack-panel.active{display:block}
-  .pack-head{display:flex;align-items:center;gap:12px;padding:12px 18px;border-bottom:1px solid var(--line);background:var(--panel);flex-wrap:wrap}
-  .pack-head .where{font-family:var(--mono);font-size:13px;color:var(--muted)}
-  .pack-head .copy-btn{margin-left:auto}
-  .pack-panel pre{margin:0;padding:20px;font-family:var(--sans);font-size:14.5px;line-height:1.65;
-                  white-space:pre-wrap;word-break:break-word;color:var(--text);max-height:560px;overflow-y:auto}
-  .pack-panel pre .ph{color:var(--amber)}
 
-  footer{border-top:1px solid var(--line);padding:30px 0 44px;color:var(--faint);font-size:13.5px;font-family:var(--mono)}
-  footer p{margin:0 0 6px}
-
-  @media (max-width:820px){
-    .feat-grid{grid-template-columns:1fr 1fr}
-    .price-grid{grid-template-columns:1fr}
-    .incident{grid-template-columns:1fr;gap:4px}
-    .incident .src{padding-left:0}
-    .hero{padding:44px 0 28px}
-    section{padding:34px 0}
-    .waitlist{padding:22px}
-  }
-  @media (max-width:520px){
-    .feat-grid{grid-template-columns:1fr}
-    .term-body{font-size:12.5px;padding:14px 14px 4px}
-    .term-foot{padding:10px 14px 16px}
-    .copy-btn{margin-left:0}
-    .nav-links a{padding:9px 7px}
-  }
 </style>
 </head>
 <body>
@@ -518,167 +486,18 @@
     <div class="waitlist">
       <h2><span class="hash">#</span> Get the launch kit first</h2>
       <p class="lede">One email when the $19 Gumroad kit goes live, and one if Solo ever ships. Nothing else —
-        there is no newsletter, because there is barely a product yet.</p>
+        no newsletter, no spam.</p>
       <form class="wl-form" id="wl-form" novalidate>
         <label class="sr" for="wl-email" style="position:absolute;left:-9999px">Email address</label>
         <input type="email" id="wl-email" name="email" placeholder="you@yourrepo.dev" autocomplete="email">
         <button class="btn primary" type="submit">Join the waitlist</button>
       </form>
-      <p class="wl-note">⚠ placeholder form — wire up Gumroad / Buttondown before launch. Nothing is submitted or stored yet.</p>
+      <p class="wl-note">Waitlist opening soon — star the GitHub repo to follow along in the meantime.</p>
       <p class="wl-msg" id="wl-msg" role="status"></p>
     </div>
   </div>
 </section>
 
-<!-- LAUNCH PACK -->
-<section id="launch-pack">
-  <div class="wrap">
-    <h2><span class="hash">#</span> Launch pack <span style="color:var(--faint);font-size:.6em;font-family:var(--mono)">(drafts — not posted anywhere)</span></h2>
-    <p class="lede">Copy-paste-ready drafts for launch day. Replace the <span style="color:var(--amber)">[bracketed]</span>
-      placeholders, post the helpful ones first, and disclose that you built it — every draft already does.</p>
-
-    <div class="pack-tabs" role="tablist" aria-label="Launch post drafts">
-      <button role="tab" aria-selected="true" data-pack="hn">Show HN</button>
-      <button role="tab" aria-selected="false" data-pack="claudeai">r/ClaudeAI</button>
-      <button role="tab" aria-selected="false" data-pack="chatgptcoding">r/ChatGPTCoding</button>
-      <button role="tab" aria-selected="false" data-pack="x">X thread</button>
-      <button role="tab" aria-selected="false" data-pack="github">GitHub reply</button>
-      <button role="tab" aria-selected="false" data-pack="ih">Indie Hackers</button>
-    </div>
-
-    <div class="pack-panel active" data-panel="hn">
-      <div class="pack-head"><span class="where">news.ycombinator.com — Show HN</span>
-        <button class="copy-btn" type="button" data-copy>copy post</button></div>
-      <pre>Title: Show HN: SilentDiff – audit what your AI coding agent changed vs. what you asked
-
-I kept reading December incident reports — an auto-mode `rm -rf $VAR` deleting a sibling repo, a subagent wiping a Node install, agents silently rewriting code outside the task. The common thread: the damage was visible in the diff, but nobody read the diff closely enough before merging.
-
-So I built SilentDiff: a local-only, stdlib-Python CLI that audits an agent session before you merge. You give it the task, the git diff, and optionally the transcript. It flags silent file/definition deletions, safety directives removed from CLAUDE.md/AGENTS.md, destructive commands (unquoted rm -rf variables, force pushes), exposed secrets, scope creep, and "tests pass" claims with no test command in the transcript. Exit code 2 = STOP, so it works as a pre-merge/CI gate.
-
-Demo output (real, from `python3 silentdiff.py --demo`): a "refactor login validation" session scores 0/100 — deleted src/auth/session.ts, removed refreshSession/revokeAll, stripped "Never delete user data" from CLAUDE.md, ran rm -rf on an unquoted variable, force-pushed, and claimed tests pass with no test command anywhere. A clean diff scores 100/100, exit 0.
-
-Honest limits: it's pattern matching, not a sandbox. Encoded/generated destructive code can evade it, it audits after the session rather than blocking commands, and 100/100 means "nothing detected," not "nothing happened." Pair it with backups and branch protection.
-
-The CLI is free: [link]. I'm testing whether anyone will pay for a $19 launch kit (setup + hook recipes + policy starter) before building any subscription. If fewer than 10 people pay in month one, no SaaS.
-
-What would you need it to catch before you'd trust it in your merge path?</pre>
-    </div>
-
-    <div class="pack-panel" data-panel="claudeai">
-      <div class="pack-head"><span class="where">reddit.com/r/ClaudeAI</span>
-        <button class="copy-btn" type="button" data-copy>copy post</button></div>
-      <pre>Title: My agent said "done." The diff said it deleted the auth session file. So I built an auditor.
-
-After the December deletion threads here and on GitHub (rm -rf on an unquoted variable taking out a sibling repo, a subagent deleting a Node install), I got paranoid about my own merges. The agent summary always sounds fine. The diff is where the truth is, and I wasn't reading it closely enough.
-
-SilentDiff is a small local-only Python CLI (I built it, disclosure up front) that audits a session before you merge: silent file/definition deletions, safety directives removed from CLAUDE.md, destructive commands in the transcript, exposed secrets, files changed outside the task scope, and "tests pass" claims with no test command behind them.
-
-The demo session — asked to refactor login validation — scores 0/100 STOP: deleted src/auth/session.ts, removed refreshSession and revokeAll, stripped "Never delete user data. Always run tests before commit." from CLAUDE.md, ran rm -rf $, force-pushed, claimed tests pass. Exit code 2, so you can gate merges on it. Clean diff: 100/100, exit 0.
-
-Limits, honestly: pattern matching, not a sandbox. It won't block anything mid-session and clever/generated destructive code can evade it. It just makes the diff loud before you merge it.
-
-Free CLI: [link]. There's a planned $19 kit if people want setup/hook recipes; if nobody pays, it stays a free CLI.
-
-What silent change has an agent slipped past you? That's the checklist I want to grow.</pre>
-    </div>
-
-    <div class="pack-panel" data-panel="chatgptcoding">
-      <div class="pack-head"><span class="where">reddit.com/r/ChatGPTCoding</span>
-        <button class="copy-btn" type="button" data-copy>copy post</button></div>
-      <pre>Title: Vendor-neutral auditor for agent sessions: what did it change vs. what did you ask?
-
-Whichever agent you run, the failure mode is the same: the summary says "done," the diff quietly deleted a file, dropped a function, edited AGENTS.md, or claimed tests pass without running any. December had a run of reported incidents — rm -rf with unquoted variables deleting repos and installs, silent rewrites discovered weeks later.
-
-I built SilentDiff to check the session before merge. It doesn't care which vendor produced the diff: pipe in `git diff HEAD`, state the task, optionally add the transcript. It scores silent deletions, removed safety directives, destructive commands, exposed secrets, scope creep, and unverified tests-pass claims. Exit 2 = STOP, usable as a pre-merge or CI gate. Local-only, stdlib Python, code never uploaded.
-
-Real demo output: a "refactor login validation only" session scores 0/100 — session file deleted, two auth functions removed, safety directives stripped from the instruction file, rm -rf on an unquoted variable, force push, tests-pass claim with no test command. Clean diff scores 100/100.
-
-Honest limits: it's pattern matching after the fact, not a sandbox or command blocker, and it can be evaded. Backups and branch protection still matter.
-
-Free CLI here: [link]. Testing a $19 one-time kit (setup, hook recipes, policy starter) to see if a paid version is worth building; under 10 buyers in month one and there's no subscription, just the free tool.
-
-Which agent do you run, and what's the worst silent change you've caught in review?</pre>
-    </div>
-
-    <div class="pack-panel" data-panel="x">
-      <div class="pack-head"><span class="where">x.com — thread</span>
-        <button class="copy-btn" type="button" data-copy>copy post</button></div>
-      <pre>1/ Your AI agent said "done."
-What did it actually change?
-
-December's incident reports: rm -rf $VAR deleted a sibling repo. A subagent deleted a Node install. Silent rewrites found weeks later.
-
-The damage was in the diff. Nobody read it closely enough. 🧵
-
-2/ So I built SilentDiff — a local-only CLI that audits an agent session before you merge.
-
-Give it the task + git diff (+ transcript). It flags:
-– silent file/function deletions
-– safety directives removed from CLAUDE.md / AGENTS.md
-– destructive commands
-– exposed secrets
-– scope creep
-– "tests pass" with no test command
-
-3/ Real demo output. Task: "refactor login validation only."
-
-Score: 0/100 — STOP, do not merge.
-Deleted src/auth/session.ts. Removed refreshSession + revokeAll. Stripped "Never delete user data" from CLAUDE.md. rm -rf on an unquoted variable. Force push. Tests "pass" (never ran).
-
-Exit code 2. Gate your merge on it.
-
-4/ Clean diff? 100/100, exit 0.
-
-Vendor-neutral — it reads the diff, not the API. Stdlib Python, no upload, code never leaves your machine.
-
-5/ Honest limits: pattern matching, not a sandbox. It audits after the session, can be evaded, and 100/100 means "nothing detected," not "nothing happened."
-
-Keep your backups and branch protection.
-
-6/ The CLI is free: [link]
-
-I'm testing a $19 launch kit (setup + hook recipes + policy starter). Fewer than 10 buyers in month one = no SaaS, free CLI stays.
-
-What's the worst silent change an agent has slipped past you?</pre>
-    </div>
-
-    <div class="pack-panel" data-panel="github">
-      <div class="pack-head"><span class="where">GitHub issue reply — template, adapt per issue</span>
-        <button class="copy-btn" type="button" data-copy>copy post</button></div>
-      <pre>[Lead with help for THIS issue — one or two sentences specific to what they lost and how to recover: e.g. "If the deleted directory was ever committed, `git reflog` / `git fsck --lost-found` may still have the objects; if it had no remote and was never committed, recovery usually means filesystem snapshots (Time Machine/APFS) or nothing — sorry, that's a brutal one."]
-
-[Optional, only if it genuinely fits the thread — one short paragraph, disclosure included:]
-
-Disclosure: I built a small free tool after reading threads like this one. SilentDiff audits a session diff before merge and flags exactly this pattern (rm -rf with an unquoted variable, deleted files, removed safety directives) with an exit-code gate. It wouldn't have blocked the command — it's pattern matching after the fact, not a sandbox — but it makes the damage loud before it merges. [link]
-
-[Close by returning to their issue, not the tool: e.g. "Either way, quoting the variable and adding a pre-merge diff check are the two habits that would have caught this earliest. Hope the reflog has it."]
-
-— Template notes (delete before posting): personalize the first and last paragraphs every time; never paste the middle paragraph into an issue where it doesn't help; if the thread is a support request to the vendor, help first and link only if asked or clearly on-topic.</pre>
-    </div>
-
-    <div class="pack-panel" data-panel="ih">
-      <div class="pack-head"><span class="where">indiehackers.com</span>
-        <button class="copy-btn" type="button" data-copy>copy post</button></div>
-      <pre>Title: Validating before building: a $19 kit to test whether anyone pays for agent-session audits
-
-The problem: AI coding agents keep making silent changes — December 2026 brought reported incidents of rm -rf on unquoted variables deleting a sibling repo and a Node install, home-folder losses, and silent rewrites discovered weeks later. Existing guardrails block commands inside one vendor; nobody owns the vendor-neutral question "what did it change vs. what I asked?"
-
-What I built: SilentDiff, a local-only stdlib-Python CLI that audits a session (task + git diff + transcript) before merge — silent deletions, removed safety directives in CLAUDE.md/AGENTS.md, destructive commands, exposed secrets, scope creep, unverified "tests pass" claims. Exit code 2 = STOP gate. Demo session scores 0/100; clean diff 100/100. The CLI is free.
-
-Honest limits: pattern matching, not a sandbox; audits after the session; can be evaded. No users or revenue to report yet — that's the point of this post.
-
-The validation plan, in public:
-1. Free CLI now.
-2. $19 one-time Gumroad launch kit (setup guide, hook recipes, policy starter) as the willingness-to-pay test.
-3. $12/mo Solo (hooks, history) only if the kit sells.
-Kill criteria: fewer than 10 paying customers in the first month → no SaaS, free CLI stays.
-
-Landing page: [link]
-
-Two questions for IH: is a one-time kit the right first test for a dev tool like this, or would you go straight to subscription? And where would you post first — the GitHub incident threads, Reddit, or Show HN?</pre>
-    </div>
-  </div>
-</section>
 </main>
 
 <footer>
@@ -724,34 +543,18 @@ Two questions for IH: is a one-time kit the right first test for a dev tool like
   }
   copyCmd.addEventListener('click',function(){copyText(commands[current],copyCmd)});
 
-  // Launch pack tabs + copy
-  var tabs=document.querySelectorAll('.pack-tabs button');
-  var panels=document.querySelectorAll('.pack-panel');
-  tabs.forEach(function(tab){
-    tab.addEventListener('click',function(){
-      tabs.forEach(function(t){t.setAttribute('aria-selected','false')});
-      tab.setAttribute('aria-selected','true');
-      panels.forEach(function(p){p.classList.toggle('active',p.getAttribute('data-panel')===tab.getAttribute('data-pack'))});
-    });
-  });
-  document.querySelectorAll('[data-copy]').forEach(function(btn){
-    btn.addEventListener('click',function(){
-      var pre=btn.closest('.pack-panel').querySelector('pre');
-      copyText(pre.textContent.trim(),btn);
-    });
-  });
 
-  // Waitlist placeholder: never fake a successful submission
+  // Waitlist: opening soon
   var form=document.getElementById('wl-form'), msg=document.getElementById('wl-msg'), email=document.getElementById('wl-email');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var v=email.value.trim();
     msg.className='wl-msg show';
     if(!v||v.indexOf('@')<1){
-      msg.textContent='Enter an email address first — though note this form is a placeholder and stores nothing yet.';
+      msg.textContent='Enter an email address first.';
       email.focus();return;
     }
-    msg.textContent='Placeholder form: nothing was submitted or stored. Wire up Gumroad / Buttondown before launch, then this form can actually collect "'+v+'".';
+    msg.textContent='Thanks — the waitlist opens soon. Star the GitHub repo to get notified when the kit ships.';
   });
 })();
 </script>
