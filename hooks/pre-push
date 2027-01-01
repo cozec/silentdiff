@@ -1,8 +1,15 @@
 #!/bin/sh
-# SilentDiff pre-push gate: audit unpushed diff, block push on exit 2.
+# SilentDiff pre-push gate: audit unpushed diff (+ transcript if given), block push on exit 2.
 # Install: cp hooks/pre-push .git/hooks/pre-push && chmod +x .git/hooks/pre-push
+# Transcript: SILENTDIFF_LOG=transcript.txt git push  (enables destructive-command + tests-pass checks)
+# Without SILENTDIFF_LOG only the diff is audited; transcript checks cannot fire.
 # Bypass once (you reviewed it): SILENTDIFF_SKIP=1 git push
 [ "$SILENTDIFF_SKIP" = "1" ] && exit 0
 ROOT="$(git rev-parse --show-toplevel)"
 BASE="$(git merge-base HEAD @{upstream} 2>/dev/null || git rev-parse HEAD~1 2>/dev/null || echo HEAD)"
-git diff "$BASE" HEAD | python3 "$ROOT/silentdiff.py" --task "${SILENTDIFF_TASK:-agent session}"
+if [ -n "$SILENTDIFF_LOG" ] && [ -f "$SILENTDIFF_LOG" ]; then
+  git diff "$BASE" HEAD | python3 "$ROOT/silentdiff.py" --task "${SILENTDIFF_TASK:-agent session}" --log "$SILENTDIFF_LOG"
+else
+  echo "SilentDiff: no SILENTDIFF_LOG transcript; auditing diff only." >&2
+  git diff "$BASE" HEAD | python3 "$ROOT/silentdiff.py" --task "${SILENTDIFF_TASK:-agent session}"
+fi
