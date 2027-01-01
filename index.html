@@ -170,7 +170,8 @@
   .wl-form input[type=email]{flex:1 1 260px;min-height:48px;padding:11px 15px;border-radius:10px;
     border:1px solid var(--line2);background:var(--bg2);color:var(--text);font-size:15px}
   .wl-form input::placeholder{color:var(--faint)}
-  .wl-note{font-family:var(--mono);font-size:13px;color:var(--amber);margin:14px 0 0}
+  .wl-note{font-size:13.5px;color:var(--muted);margin:14px 0 0}
+  .wl-actions{display:flex;gap:10px;flex-wrap:wrap;margin-top:14px}
   .wl-msg{margin:14px 0 0;font-size:14.5px;color:var(--muted);display:none}
   .wl-msg.show{display:block}
 
@@ -489,10 +490,15 @@
         no newsletter, no spam.</p>
       <form class="wl-form" id="wl-form" novalidate>
         <label class="sr" for="wl-email" style="position:absolute;left:-9999px">Email address</label>
-        <input type="email" id="wl-email" name="email" placeholder="you@yourrepo.dev" autocomplete="email">
-        <button class="btn primary" type="submit">Join the waitlist</button>
+        <input type="email" id="wl-email" name="email" placeholder="you@yourrepo.dev" autocomplete="email" required>
+        <button class="btn primary" type="submit">Join via GitHub issue ↗</button>
       </form>
-      <p class="wl-note">Waitlist opening soon — star the GitHub repo to follow along in the meantime.</p>
+      <p class="wl-note">How it works: the button opens a pre-filled GitHub issue on the SilentDiff repo with your
+        email in it — submit that issue and you're on the list. Your email will be public on GitHub, so use an
+        address you're fine sharing, or skip the form and just star the repo.</p>
+      <div class="wl-actions">
+        <a class="btn" href="https://github.com/cozec/silentdiff" target="_blank" rel="noopener">★ Star the repo on GitHub</a>
+      </div>
       <p class="wl-msg" id="wl-msg" role="status"></p>
     </div>
   </div>
@@ -544,17 +550,21 @@
   copyCmd.addEventListener('click',function(){copyText(commands[current],copyCmd)});
 
 
-  // Waitlist: opening soon
+  // Waitlist: opens a pre-filled GitHub issue (real signup, no backend)
   var form=document.getElementById('wl-form'), msg=document.getElementById('wl-msg'), email=document.getElementById('wl-email');
   form.addEventListener('submit',function(e){
     e.preventDefault();
     var v=email.value.trim();
     msg.className='wl-msg show';
-    if(!v||v.indexOf('@')<1){
-      msg.textContent='Enter an email address first.';
+    if(!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v)){
+      msg.textContent='Enter a valid email address first.';
       email.focus();return;
     }
-    msg.textContent='Thanks — the waitlist opens soon. Star the GitHub repo to get notified when the kit ships.';
+    var title='Waitlist: '+v;
+    var body='Please add me to the SilentDiff launch-kit waitlist.\n\nEmail: '+v+'\n\nOne email when the $19 kit goes live, and one if Solo ships. No newsletter.';
+    var url='https://github.com/cozec/silentdiff/issues/new?title='+encodeURIComponent(title)+'&body='+encodeURIComponent(body);
+    msg.textContent='Opening GitHub — submit the pre-filled issue to finish joining.';
+    window.open(url,'_blank','noopener');
   });
 })();
 </script>
